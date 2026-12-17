@@ -8,9 +8,12 @@ import UserDetail from "./components/UserDetail";
 import UserList from "./components/UserList";
 import UserPhotos from "./components/UserPhotos";
 import LoginRegister from "./components/LoginRegister";
+import UserComments from "./components/UserComments";
+import UserPosts from "./components/ViewPost";
 
 const App = (props) => {
   const [user, setUser] = useState(undefined);
+  const [advanced, setAdvanced] = useState(false);
   useEffect(() => {
   fetch("http://localhost:8081/admin/check", { credentials: "include" })
     .then((r) => (r.ok ? r.json() : null))
@@ -23,7 +26,7 @@ const App = (props) => {
     <div>
       <Grid container spacing={2}>
         <Grid item xs={12}>
-        <TopBar user={user} setUser={setUser} />
+        <TopBar user={user} setUser={setUser} advanced={advanced} setAdvanced={setAdvanced} />
         </Grid>
         <div className="main-topbar-buffer" />
         {!user ? (
@@ -48,8 +51,17 @@ const App = (props) => {
               />
               <Route
                   path="/photos/:userId"
-                  element = {<UserPhotos />}
+                  element = {<UserPhotos advanced={advanced} />}
               />
+              <Route
+                  path="/photos/:userId/photo/:photoId"
+                  element = {<UserPhotos advanced={advanced} />}
+              />
+              <Route
+                  path="/posts/:userId/"
+                  element = {<UserPosts />}
+              />
+              <Route path="/comments/:userId" element={<UserComments />} />
               <Route path="/users" element={<UserList />} />
             </Routes>
           </Paper>

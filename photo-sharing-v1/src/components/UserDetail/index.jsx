@@ -28,7 +28,10 @@ function UserDetail() {
           <p> {user.description}</p>
           <p> {user.occupation}</p>
           {user._id && (
-            <button onClick={() => navigate(`/photos/${user._id}`)}>Photos</button>
+            <>
+              <button onClick={() => navigate(`/photos/${user._id}`)}>Photos</button>
+              <button onClick={() => navigate(`/posts/${user._id}`)}>View Post</button>
+            </>
           )}
         </>
     );

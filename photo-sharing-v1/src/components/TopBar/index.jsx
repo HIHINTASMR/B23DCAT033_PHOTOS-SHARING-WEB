@@ -4,12 +4,12 @@ import { AppBar, Toolbar, Typography } from "@mui/material";
 
 import "./styles.css";
 
-const matchPath = (pathname) => pathname.match(/^\/(users|photos)\/([^/]+)/);
+const matchPath = (pathname) => pathname.match(/^\/(users|photos|posts|comments)\/([^/]+)/);
 
 /**
  * Define TopBar, a React component of Project 4.
  */
-function TopBar ( {user, setUser} ) {
+function TopBar ( {user, setUser, advanced, setAdvanced} ) {
   const location = useLocation();
   const match = matchPath(location.pathname);
   const [name, setName] = useState("");
@@ -51,12 +51,18 @@ function TopBar ( {user, setUser} ) {
               <button onClick={() => fileRef.current.click()}>Add Photo</button>
               <input ref={fileRef} type="file" style={{ display: "none" }} onChange={uploadPhoto} />
               <button onClick={logout}>Logout</button>
+              <label>
+                <input type="checkbox" checked={advanced} onChange={(e) => setAdvanced(e.target.checked)} />
+                Enable Advanced Features
+              </label>
             </>
           )}
           </div>
           {user && (
             <h1 sx={{ marginLeft: "auto" }}>
-              {match?.[1] === "photos" ? (name ? `Photos of ${name}` : "") : name}
+              {match?.[1] === "photos" ? (name ? `Photos of ${name}` : "")
+                : match?.[1] === "posts" ? (name ? `Posts of ${name}` : "")
+                : match?.[1] === "comments" ? (name ? `Comments of ${name}` : "") : name}
             </h1>
           )}
         </Toolbar>

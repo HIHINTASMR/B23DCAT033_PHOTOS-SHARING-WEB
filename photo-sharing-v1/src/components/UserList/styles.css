@@ -1,0 +1,19 @@
+.bubble {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 .35em;
+  margin-left: .35em;
+  border-radius: .7em;
+  color: #fff;
+  text-align: center;
+  font-size: .8em;
+  line-height: 1.4;
+}
+
+.bubble.green {
+  background: #2e7d32;
+}
+
+.bubble.red {
+  background: #c62828;
+}

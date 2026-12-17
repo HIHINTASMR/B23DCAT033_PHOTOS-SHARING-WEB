@@ -1,5 +1,6 @@
 const express = require("express");
 const User = require("../db/userModel");
+const Photo = require("../db/photoModel");
 const router = express.Router();
 const requireLogin = require("../middleware/auth");
 
@@ -16,6 +17,21 @@ router.get("/list", requireLogin, async (request, response) => {
   const userlist = await User.find({}, "_id first_name last_name");
   response.send(userlist);
 });
+router.get("/stats", requireLogin, async (request, response) => {
+  const photos = await Photo.find({}, "user_id comments.user_id");
+  const stats = {};
+  const bump = (id, key) => {
+    const k = String(id);
+    stats[k] = stats[k] || { photoCount: 0, commentCount: 0 };
+    stats[k][key] += 1;
+  };
+  photos.forEach((p) => {
+    bump(p.user_id, "photoCount");
+    p.comments.forEach((c) => bump(c.user_id, "commentCount"));
+  });
+  response.send(stats);
+});
+
 router.get("/:userId", requireLogin, async (request, response) => {
   try {
     const userDetail = await User.findById(request.params.userId, "_id first_name last_name location description occupation");

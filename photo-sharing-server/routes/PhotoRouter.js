@@ -19,6 +19,27 @@ router.post("/commentsOfPhoto/:photo_id", requireLogin, async (req, res) => {
   res.send(photo);
 });
 
+router.get("/commentsOfUser/:userId", requireLogin, async (request, response) => {
+  try {
+    const user = await User.findById(request.params.userId);
+    if (!user) return response.status(400).send({ message: "Invalid user id" });
+    const photos = await Photo.find({ "comments.user_id": user._id }, "file_name user_id comments");
+    const list = [];
+    photos.forEach((p) => p.comments.forEach((c) => {
+      if (String(c.user_id) !== String(user._id)) return;
+      list.push({
+        _id: c._id,
+        comment: c.comment,
+        date_time: c.date_time,
+        photo: { _id: p._id, file_name: p.file_name, user_id: p.user_id },
+      });
+    }));
+    response.send(list);
+  } catch (error) {
+    return response.status(400).send({ message: "Invalid user id" });
+  }
+});
+
 router.post("/photos/new", requireLogin, upload.single("photo"), async (req, res) => {
   if (!req.file) return res.status(400).send("No file");
   const photo = await Photo.create({ file_name: req.file.filename, date_time: new Date(), user_id: req.session.user_id });
